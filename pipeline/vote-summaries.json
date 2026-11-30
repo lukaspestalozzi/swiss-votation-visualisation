@@ -703,6 +703,22 @@
           "language": "it"
         }
       }
+    },
+    "2026-11-29": {
+      "explanations": {
+        "de": {
+          "address": "https://www.admin.ch/dam/de/sd-web/HXhFMFWOaa6u/BAR_Erlaeuterungen_Nov26_DE_v10.pdf",
+          "language": "de"
+        },
+        "fr": {
+          "address": "https://www.admin.ch/dam/fr/sd-web/HXhFMFWOaa6u/BAR_Erlaeuterungen_Nov26_FR_v6.pdf",
+          "language": "fr"
+        },
+        "it": {
+          "address": "https://www.admin.ch/dam/it/sd-web/HXhFMFWOaa6u/BAR_Erlaeuterungen_Nov26_IT_v4.pdf",
+          "language": "it"
+        }
+      }
     }
   },
   "votes": {
@@ -1330,6 +1346,26 @@
       "de": "Die Initiative will, dass innert zehn Jahren mindestens 70 Prozent der in der Schweiz konsumierten Lebensmittel im Inland produziert werden. Die Landwirtschaft soll dafür weniger tierische und mehr pflanzliche Lebensmittel herstellen sowie weniger Pflanzenschutzmittel und Dünger einsetzen. Trinkwasser, Bodenfruchtbarkeit und Biodiversität sollen besser geschützt werden.",
       "fr": "L'initiative veut qu'au moins 70% des aliments consommés en Suisse soient produits dans le pays, dans un délai de dix ans. L'agriculture doit pour cela produire moins d'aliments d'origine animale et davantage d'aliments végétaux, et utiliser moins de produits phytosanitaires et d'engrais. L'eau potable, la fertilité des sols et la biodiversité doivent en outre être mieux protégées.",
       "it": "L'iniziativa chiede che entro dieci anni almeno il 70 per cento delle derrate consumate in Svizzera sia di produzione indigena. A tal fine l'agricoltura deve produrre meno alimenti di origine animale e più alimenti vegetali e utilizzare meno prodotti fitosanitari e concimi. Vanno inoltre protetti meglio l'acqua potabile, la fertilità del suolo e la biodiversità."
+    },
+    "6900": {
+      "de": "Der Bundesbeschluss erhöht die Mehrwertsteuer, um einen Teil der 13. AHV-Rente zu finanzieren: den Normalsatz von 8.1 auf 8.5 Prozent und den Sondersatz für die Beherbergung von 3.8 auf 4.0 Prozent. Der reduzierte Satz, etwa für Lebensmittel und Medikamente, bleibt bei 2.6 Prozent. Die Erhöhung kann frühestens Anfang 2028 in Kraft treten.",
+      "fr": "L'arrêté relève la TVA pour financer une partie de la 13e rente AVS : le taux normal passe de 8.1 à 8.5% et le taux spécial pour l'hébergement de 3.8 à 4%. Le taux réduit, notamment pour les denrées alimentaires et les médicaments, reste à 2.6%. La hausse peut entrer en vigueur au plus tôt début 2028.",
+      "it": "Il decreto aumenta l'imposta sul valore aggiunto per finanziare una parte della 13a mensilità AVS: l'aliquota normale passa dall'8.1 all'8.5 per cento e quella speciale per il settore alberghiero dal 3.8 al 4.0 per cento. L'aliquota ridotta, per esempio per le derrate alimentari e i medicinali, resta al 2.6 per cento. L'aumento può entrare in vigore al più presto all'inizio del 2028."
+    },
+    "6910": {
+      "de": "Die Initiative will den Verkauf und die Verwendung von Feuerwerkskörpern verbieten, die Lärm erzeugen; welche das sind, lässt sie offen. Leise Feuerwerkskörper wie bengalische Feuer und Vulkane sollen nach den Initianten erlaubt bleiben. Für Anlässe von überregionaler Bedeutung wie den 1. August könnten die Kantone Ausnahmen bewilligen, doch Einzelpersonen dürften auch dort kein lärmendes Feuerwerk abbrennen.",
+      "fr": "L'initiative veut interdire la vente et l'utilisation des pièces d'artifice qui causent du bruit, sans préciser lesquelles. Selon ses auteurs, les pièces peu bruyantes comme les feux de Bengale et les volcans resteraient autorisées. Les cantons pourraient accorder des exceptions pour les événements d'importance suprarégionale comme le 1er août, mais les particuliers n'y pourraient pas non plus utiliser de pièces bruyantes.",
+      "it": "L'iniziativa chiede di vietare la vendita e l'uso di fuochi d'artificio rumorosi, senza precisare quali. Secondo i promotori, i fuochi poco rumorosi come i bengala e i vulcani resterebbero autorizzati. Per eventi d'importanza sovraregionale come il 1° agosto i Cantoni potrebbero accordare eccezioni, ma nemmeno in tali occasioni i privati potrebbero accendere fuochi d'artificio rumorosi."
+    },
+    "6920": {
+      "de": "Die Initiative will in der Verfassung festschreiben, dass die Einkommen eines Ehepaars bei der direkten Bundessteuer weiterhin zusammengerechnet werden und Ehepaare nicht schlechter gestellt sind als andere Steuerpflichtige. Tritt bis 2030 kein Gesetz dazu in Kraft, zahlt ein Ehepaar den tieferen von zwei Beträgen: berechnet als Ehepaar oder wie Unverheiratete.",
+      "fr": "L'initiative veut inscrire dans la Constitution que les revenus d'un couple marié restent additionnés pour l'impôt fédéral direct et que les couples mariés ne soient pas désavantagés par rapport aux autres contribuables. Si aucune loi d'application n'entre en vigueur d'ici 2030, le couple paie le plus bas de deux montants : calculé comme couple marié ou comme personnes non mariées.",
+      "it": "L'iniziativa chiede di sancire nella Costituzione che i redditi dei coniugi continuino a essere cumulati ai fini dell'imposta federale diretta e che i coniugi non siano svantaggiati rispetto agli altri contribuenti. Se entro il 2030 non entra in vigore una legge d'attuazione, i coniugi pagano il minore di due importi: calcolato come coppia sposata o come coppia non sposata."
+    },
+    "6930": {
+      "de": "Die Änderung erlaubt es, Kriegsmaterial an einen Partnerstaat zu liefern, der in einen bewaffneten Konflikt verwickelt ist, wenn dies mit der Neutralität und den Interessen der Schweiz vereinbar ist. Bei ausserordentlichen Umständen kann der Bundesrat von den Bewilligungskriterien abweichen. Käuferstaaten müssen nicht mehr in jedem Fall zusichern, das Material nur mit Einwilligung der Schweiz weiterzugeben.",
+      "fr": "La modification permet de livrer du matériel de guerre à un État partenaire impliqué dans un conflit armé, si cela est compatible avec la neutralité et les intérêts de la Suisse. En cas de circonstances exceptionnelles, le Conseil fédéral peut déroger aux critères d'autorisation. Les États acheteurs ne doivent plus déclarer dans tous les cas qu'ils ne transféreront le matériel qu'avec l'accord de la Suisse.",
+      "it": "La modifica consente di fornire materiale bellico a uno Stato partner implicato in un conflitto armato, se ciò è compatibile con la neutralità e gli interessi della Svizzera. In circostanze straordinarie il Consiglio federale può derogare ai criteri di autorizzazione. Gli Stati acquirenti non devono più garantire in ogni caso di trasferire il materiale ad altri Paesi solo con il consenso della Svizzera."
     }
   }
 }
