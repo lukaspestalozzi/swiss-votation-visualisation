@@ -144,8 +144,8 @@ test('The lists of a vote of 2016-02-28', async ({ page }) => {
   await expect(page.getByLabel('Zweite Abstimmung')).toHaveValue('');
   const firsts = await offered(page, 'Erste Abstimmung');
   const seconds = await offered(page, 'Zweite Abstimmung');
-  expect(firsts).toHaveLength(124);
-  expect(seconds).toHaveLength(123);
+  expect(firsts).toHaveLength(128);
+  expect(seconds).toHaveLength(127);
   expect(seconds.slice(0, 3)).toEqual(['5970', '5980', '5990']);
   expect([...firsts, ...seconds]).not.toContain('6823');
 });
