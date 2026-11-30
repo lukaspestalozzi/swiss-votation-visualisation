@@ -35,7 +35,7 @@ phone every page fits a window 360 pixels wide, the controls are at least 44 pix
 the bottom of the window repeats the selection's result while that result is out of view; a page
 "Lesehilfe" (`/de/guide/`) explains the thought experiment and names the sources; the calculation gives the result of a vote from the entries that remain and the outcome of
 each canton, and is tested against seven official votes; the pipeline writes the results of the
-125 national votes since 2013, per municipality, the map's shapes and the characteristics'
+129 national votes since 2013, per municipality, the map's shapes and the characteristics'
 counts to `app/static/data/`, and
 a test runs the calculation over every one of them; the build, the checks, the module boundaries and CI are in
 place, and CI publishes the site at https://lukaspestalozzi.github.io/swiss-votation-visualisation/
