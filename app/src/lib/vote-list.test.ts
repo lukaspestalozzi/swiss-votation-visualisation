@@ -10,13 +10,11 @@ const listing = votesFile as Votes;
 const de = textsOf('de');
 // The data files of 2026-11-14 end with this vote day; a later update adds votes after it.
 const FIRST_DATA_UNTIL = '2026-09-27';
-const years = voteList(
-  {
-    ...listing,
-    votes: listing.votes.filter((vote) => vote.date <= FIRST_DATA_UNTIL),
-  },
-  de,
-);
+const firstListing = {
+  ...listing,
+  votes: listing.votes.filter((vote) => vote.date <= FIRST_DATA_UNTIL),
+};
+const years = voteList(firstListing, de);
 
 // Every entry of a list, in its order.
 const entriesOf = (list: readonly ListYear[]) =>
@@ -163,8 +161,8 @@ test('a title missing in one language is an error that names the vote and the la
 test("the list's entries in French and Italian", () => {
   // Spec interface-languages, "The list's verdicts"; spec vote-list, "The same vote in French and
   // Italian".
-  const french = voteList(listing, textsOf('fr'));
-  const italian = voteList(listing, textsOf('it'));
+  const french = voteList(firstListing, textsOf('fr'));
+  const italian = voteList(firstListing, textsOf('it'));
   const entryIn = (list: readonly ListYear[], id: number) =>
     entriesOf(list).find((entry) => entry.id === id);
   expect(dayOf(french, 5960)).toEqual(['2016', '28\u00a0février']);
@@ -219,7 +217,7 @@ test('two words keep the votes whose title holds both', () => {
 
 test('a word is looked for in the titles of the list’s language', () => {
   // Spec vote-list, "In French".
-  const french = voteList(listing, textsOf('fr'));
+  const french = voteList(firstListing, textsOf('fr'));
   expect(idsOf(listShown(french, 'mariage', 'all'))).toEqual([6470, 5960]);
   expect(idsOf(listShown(years, 'mariage', 'all'))).toEqual([]);
 });

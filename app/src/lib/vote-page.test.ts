@@ -309,7 +309,7 @@ test("a vote's result from its file, as its page gives it, for every judged vote
   // The comparison of two votes calculates each from its file in the browser (spec
   // vote-comparison, "The table of a vote").
   const judged = listing.votes.filter((vote) => vote.kind !== 'tie-break-question');
-  expect(judged).toHaveLength(124);
+  expect(judged).toHaveLength(128);
   for (const vote of judged) {
     const file = fileOf.get(vote.id);
     if (file === undefined) throw new Error(`no file of vote ${String(vote.id)}`);

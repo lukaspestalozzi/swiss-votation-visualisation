@@ -148,12 +148,12 @@ test('A selection goes along after a link opened in the same tab', async ({ page
 test('the three pages of a vote, each in its language, and every vote in each', async ({
   page,
 }) => {
-  // Every vote of the site's own list has its page under each language: 125 in the data files of
-  // 2026-11-14.
+  // Every vote of the site's own list has its page under each language: 129 in the data files of
+  // 2026-11-30.
   const { votes } = (await (await page.request.get('data/votes.json')).json()) as {
     votes: { id: number }[];
   };
-  expect(votes).toHaveLength(125);
+  expect(votes).toHaveLength(129);
   for (const language of ['de', 'fr', 'it']) {
     await page.goto(`${language}/votes/5960/`);
     expect(await languageOf(page)).toBe(language);
