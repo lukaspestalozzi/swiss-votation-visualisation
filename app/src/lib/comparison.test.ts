@@ -37,7 +37,7 @@ const tracksOf = (day: string) => (definition: Definition) =>
   trackOf(definition, characteristics, applyingTo(characteristics, day));
 
 test('the judged votes, newest first, by id within a day, without the tie-break question', () => {
-  expect(votes).toHaveLength(124);
+  expect(votes).toHaveLength(128);
   expect(votes.map((vote) => vote.id)).not.toContain(6823);
   const order = [...votes].sort((a, b) => b.date.localeCompare(a.date) || a.id - b.id);
   expect(votes.map((vote) => vote.id)).toEqual(order.map((vote) => vote.id));
@@ -55,7 +55,7 @@ test('a vote as the lists and its table write it', () => {
 
 test("the second list: the first vote's day first, then the start page's order", () => {
   const second = secondChoices(votes, 5960).map((vote) => vote.id);
-  expect(second).toHaveLength(123);
+  expect(second).toHaveLength(127);
   expect(second.slice(0, 3)).toEqual([5970, 5980, 5990]);
   const sameDay = new Set([5960, 5970, 5980, 5990]);
   expect(second.slice(3)).toEqual(votes.map((vote) => vote.id).filter((id) => !sameDay.has(id)));
