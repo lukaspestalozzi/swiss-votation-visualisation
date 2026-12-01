@@ -52,6 +52,23 @@
   `guide-example.ts` and its test, and `guide.spec.ts`. Verify: `./scripts/verify-local.sh`
   passes in full.
 
+## 6. From the verification (Q, 2026-12-01: "Fix all")
+
+- [x] 6.1 The example's link drawn as a button (decision 9), and its address with the final
+  slash (decision 11), with `handleMissingId` in `app/vite.config.ts`. Browser test in
+  `guide.spec.ts`: the address and the look. Verify: the test fails on the build before and
+  passes after.
+- [x] 6.2 Without scripts (decision 10): `NEEDS_SCRIPT` in three languages, the `<noscript>`
+  style of the layout, `needs-script` on the limits' loading message, the place and the panel,
+  and the notice in the limits. Browser tests in `limits.spec.ts`, with and without scripts.
+  Verify: they fail before and pass after.
+- [x] 6.3 The switch's addresses with the final slash (decision 11). Browser tests in
+  `languages.spec.ts`: a new one over the four kinds of page and the hash, and the two that
+  allowed either form now ask for the slash. Verify: they fail before and pass after.
+- [x] 6.4 `CLAUDE.md`: the layout, `Limits.svelte`, `CharacteristicsPanel.svelte`, the vote's
+  page, `vite.config.ts` and the three spec files of the tests. Verify:
+  `./scripts/verify-local.sh` passes in full.
+
 ## Workflow follow-up
 
 - Q looks at the preview on the phone (`node scripts/preview.mjs`, the Artifact of CLAUDE.md,

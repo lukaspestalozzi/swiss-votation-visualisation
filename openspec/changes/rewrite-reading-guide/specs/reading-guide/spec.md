@@ -66,6 +66,18 @@ that moves a figure SHALL fail the unit tests.
 - **WHEN** the unit tests run
 - **THEN** a test fails and names the figure the guide states and the one the data give
 
+### Requirement: The example's link
+
+The example's link SHALL stand out from the guide's text: it SHALL stand in a paragraph of its
+own, drawn as the site's buttons, with a border and no underline. Its address SHALL be the vote's
+page as written, with its final slash, followed by the selection after `#`.
+
+#### Scenario: The link drawn as a button
+
+- **WHEN** a visitor opens `/de/guide/`
+- **THEN** "Das Beispiel ansehen" links to `/de/votes/6440/#age-65=-19.20`, with a border of one
+  pixel in the colour of the buttons' borders and no underline
+
 ### Requirement: The steps on a vote's page
 
 The section "So gehen Sie vor" SHALL give, as a numbered list, the steps on a vote's page, each
