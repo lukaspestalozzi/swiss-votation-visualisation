@@ -34,6 +34,14 @@ export default defineConfig({
       // Absolute paths (`/swiss-votation-visualisation/_app/...`), not relative to the page: a
       // page opened without its final slash (`/votes/5960`) still finds its scripts and styles.
       paths: preview ? { base: '', relative: true } : { base: path, relative: false },
+      // A link's hash that holds `=` is a selection (spec share-link), which the page reads in the
+      // browser, not the id of an element; any other hash must name one (design of
+      // rewrite-reading-guide, decision 11).
+      prerender: {
+        handleMissingId: ({ id, message }) => {
+          if (!id.includes('=')) throw new Error(message);
+        },
+      },
     }),
   ],
 });

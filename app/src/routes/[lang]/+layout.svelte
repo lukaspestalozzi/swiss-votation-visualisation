@@ -45,10 +45,28 @@
 
   /** The link to this page in `language`, with the hash of this page's address. */
   function linkIn(language: Language): ResolvedPathname {
-    // A hash leaves the path that `resolve` gave as it was.
-    return `${addressIn(language)}${hash}` as ResolvedPathname;
+    // A hash leaves the path that `resolve` gave as it was. The path ends with "/", the address
+    // of the page as written (trailingSlash 'always'): the switch loads the page anew, and a
+    // server answers the address without it with a redirect (rewrite-reading-guide, decision 11).
+    return `${addressIn(language)}/${hash}` as ResolvedPathname;
   }
 </script>
+
+<!-- Without scripts, what only a script would end or fill is not shown: the limits' message that
+     the characteristics are loading, the place of the selection's result and the panel of
+     characteristics (spec limits, "Without scripts"; design of rewrite-reading-guide, decision
+     10). -->
+<svelte:head>
+  <noscript>
+    <!-- Important: a component's own rule for such an element (the place's `display: flex`) is
+         more specific than this one class, and this rule must win over every one of them. -->
+    <style>
+      .needs-script {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+</svelte:head>
 
 <!-- The head of every page (spec site-style, "The head of every page"; design of redesign-site,
      decisions 6 and 7): the working title with its mark, the comparison, the guide and the

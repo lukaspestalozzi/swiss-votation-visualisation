@@ -213,7 +213,7 @@
               bind:element={selectionBox}
             />
           {:else if data.entries !== null && !characteristicsFailed}
-            <div class="place"><p>{t.SELECTION_PLACE}</p></div>
+            <div class="place needs-script"><p>{t.SELECTION_PLACE}</p></div>
           {/if}
         </div>
         {#if data.entries !== null}

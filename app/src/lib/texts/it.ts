@@ -251,6 +251,8 @@ export const it: Texts = {
     `Nella selezione: ${remaining} dei ${all} Comuni con un risultato proprio.`,
   NOTHING_REMAINS: 'Non rimane nessun Comune con un risultato proprio.',
   BACK_TO_REAL,
+  NEEDS_SCRIPT:
+    'Senza JavaScript questa pagina mostra solo il risultato reale. Per scegliere i Comuni, attivi JavaScript.',
   CLOSE_LIST: 'Chiudere',
 
   // The reading guide (spec reading-guide).

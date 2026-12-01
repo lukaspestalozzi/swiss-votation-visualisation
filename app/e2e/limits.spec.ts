@@ -1244,3 +1244,37 @@ test("a step that keeps the end's value narrows nothing: inhabitants at step 1",
   await expect(page.getByText('Mit Ihrer Auswahl')).toHaveCount(0);
   await expect(page.locator('.municipalities [fill="#2c2c2c"]')).toHaveCount(0);
 });
+
+test.describe('a browser without scripts', () => {
+  // Spec limits, "Without scripts"; design of rewrite-reading-guide, decision 10.
+  test.use({ javaScriptEnabled: false });
+
+  test("a vote's page says that choosing needs JavaScript, and promises nothing it cannot keep", async ({
+    page,
+  }) => {
+    const notices = {
+      de: 'Ohne JavaScript zeigt diese Seite nur das echte Ergebnis. Um Gemeinden auszuwählen, schalten Sie JavaScript ein.',
+      fr: "Sans JavaScript, cette page n'affiche que le vrai résultat. Pour choisir des communes, activez JavaScript.",
+      it: 'Senza JavaScript questa pagina mostra solo il risultato reale. Per scegliere i Comuni, attivi JavaScript.',
+    };
+    for (const [language, notice] of Object.entries(notices)) {
+      await page.goto(`${language}/votes/6440/`);
+      // Playwright's search by text passes over a <noscript>; its paragraph is found by itself.
+      await expect(page.locator('.limits noscript p')).toHaveText(notice);
+      await expect(page.locator('.limits noscript p')).toBeVisible();
+      await expect(ownResult(page)).toBeVisible();
+    }
+    await page.goto('de/votes/6440/');
+    await expect(
+      page.getByText('Die Merkmale werden geladen …').filter({ visible: true }),
+    ).toHaveCount(0);
+    await expect(selectionPlace(page)).toBeHidden();
+    await expect(page.getByRole('heading', { name: 'Merkmale der Gemeinde' })).toBeHidden();
+  });
+});
+
+test("with scripts, a vote's page says nothing of JavaScript", async ({ page }) => {
+  await page.goto('de/votes/6440/');
+  await expect(selectionPlace(page)).toBeVisible();
+  await expect(page.locator('.limits noscript p')).toBeHidden();
+});

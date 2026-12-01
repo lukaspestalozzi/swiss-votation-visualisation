@@ -255,6 +255,8 @@ export const fr: Texts = {
     `Dans la sélection\u00a0: ${remaining} des ${all} communes avec un résultat propre.`,
   NOTHING_REMAINS: 'Il ne reste aucune commune avec un résultat propre.',
   BACK_TO_REAL,
+  NEEDS_SCRIPT:
+    "Sans JavaScript, cette page n'affiche que le vrai résultat. Pour choisir des communes, activez JavaScript.",
   CLOSE_LIST: 'Fermer',
 
   // The reading guide (spec reading-guide).

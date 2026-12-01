@@ -139,7 +139,8 @@
   {#if failed}
     <p>{t.LIMITS_FAILED}</p>
   {:else if file === null}
-    <p>{t.PANEL_LOADING}</p>
+    <p class="needs-script">{t.PANEL_LOADING}</p>
+    <noscript><p>{t.NEEDS_SCRIPT}</p></noscript>
   {:else}
     {#if count !== null}
       <p class="count">{count.text}</p>

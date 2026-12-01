@@ -12,9 +12,10 @@
   let { data }: PageProps = $props();
   const t = $derived(textsOf(data.lang));
   // The example's vote with its selection after `#` (design of rewrite-reading-guide, decision 5).
-  // A hash leaves the path that `resolve` gave as it was.
+  // A hash leaves the path that `resolve` gave as it was; the path ends with "/", the page's
+  // address as written (decision 11).
   const example = $derived(
-    `${resolve('/[lang]/votes/[id]', { lang: data.lang, id: String(GUIDE_EXAMPLE.vote) })}#${GUIDE_EXAMPLE.selection}` as ResolvedPathname,
+    `${resolve('/[lang]/votes/[id]', { lang: data.lang, id: String(GUIDE_EXAMPLE.vote) })}/#${GUIDE_EXAMPLE.selection}` as ResolvedPathname,
   );
 </script>
 
@@ -88,12 +89,24 @@
   li {
     margin-top: 0.5rem;
   }
-  /* The example's link, a paragraph of its own; on a touch screen at least 44 pixels high, as
-     the link to the explanations (spec small-screens). */
+  /* The example's link, a paragraph of its own, drawn as the site's buttons so that it stands
+     out from the text (design of rewrite-reading-guide, decision 9); on a touch screen at least
+     44 pixels high, as the link to the explanations (spec small-screens). */
+  .example a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .example a:hover {
+    border-width: 2px;
+    padding: calc(0.25rem - 1px) calc(0.75rem - 1px);
+  }
   @media (pointer: coarse) {
     .example a {
-      display: inline-flex;
-      align-items: center;
       min-height: 44px;
     }
   }
