@@ -263,4 +263,15 @@ def main():
               f"step 1 {at(key, values, 1):>5}; zero {zeros}, smallest above zero {above}, "
               f"without a figure {missing}")
 
+    # Added by rewrite-reading-guide: the guide's example (answer 9 of investigations/limits.md).
+    print("6. The guide's example, vote 6440 of 2021-06-13, Swiss abroad counted:")
+    report("   the official result", 6440, everything, True)
+    table = characteristics(VOTES[6440]["date"])
+    old = ("65+", 2)
+    step = step_up_to(old, table[old], 1920)
+    upper = at(old, table[old], step)
+    keep = remaining(table, {old: (ends(table[old])[0], upper)})
+    report(f"   65+ (end of 2020), from {ends(table[old])[0]} to its upper bound at step {step}: {upper}",
+           6440, keep, True)
+
 main()
