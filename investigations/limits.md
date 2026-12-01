@@ -37,14 +37,15 @@ node investigations/limits/profile_drag.cjs --runs 5
 
 | File | What |
 |------|------|
-| `reference_selections.py` | The rules of the selection as the change proposes them, written apart from the app; the Swiss abroad over all votes; the gaps of the characteristics; the tracks and their steps; the results of six named selections; the ends of every track for the vote of 2016-02-28. |
+| `reference_selections.py` | The rules of the selection as the change proposes them, written apart from the app; the Swiss abroad over all votes; the gaps of the characteristics; the tracks and their steps; the results of six named selections; the ends of every track for the vote of 2016-02-28; the guide's example (section 6, added by `rewrite-reading-guide`). |
 | `check_set_aside_grey.py` | The distance of greys from every colour of the map, with the measure of `map-data/check_colours.py`, whose functions it loads. |
 | `recolour.cjs` | The work of a frame in which 100, 1,000 or all 2,110 municipalities change their fill, set by the DOM directly. |
 | `measure_drag.cjs` | The frames of a drag of a limit, with a Chrome trace that splits the longest into the main thread's work; with `--busy`, beside a second drag at the same time. |
 | `profile_drag.cjs` | The functions that take the script time of a drag, from V8's profile, against an unminified build. |
 | `render_set_aside.cjs` | Four images of the map of 2016-02-28 with 817 municipalities set aside, in two greys, with normal vision and with deuteranopia as Chrome emulates it. |
 
-"Output" at the end of this file is what the two Python scripts printed on 2026-11-16; the
+"Output" at the end of this file is what the two Python scripts printed on 2026-11-16, and
+section 6 of `reference_selections.py` as it printed on 2026-12-01; the
 measurements of `recolour.cjs` are quoted under answer 6.
 
 ## Answers
@@ -184,6 +185,24 @@ a longest frame per run from 9.0 to 19.3 ms; one run failed its second measureme
 6. The test's moves of about 50 steps each, larger than a person's: not tested; it makes each
    step change more municipalities, so the test is the harder case.
 
+### 9. The guide's example, found while proposing `rewrite-reading-guide`
+
+Added on 2026-12-01, from the data files of 2026-11-30 (129 votes, the list of municipalities of
+2026-01-01), for the example of the guide (spec reading-guide, "The example"). The vote is the
+optional referendum of 2021-06-13 on the CO2 law (id 6440, BBl 2021 2135). Only the majority of
+the voters counts. The official result is 1,568,032 yes and 1,671,210 no votes, a yes share of
+48.4074%, written 48.41%, and the law failed.
+
+The selection is one limit on the share of residents aged 65 or older at the end of 2020 (the
+last year before the vote day), its upper bound at step 384 of its linear track from 5.81% to
+40.67%. That step's value is 19.20%. The Swiss abroad are counted. 1,061 of the 2,105
+municipalities with a result of their own remain, and the Swiss abroad of the same 12 cantons
+stay counted. The selection's result is 904,779 yes and 892,059 no votes, a yes share of 50.3540%,
+written 50.35%, and the law passes. The cantonal votes, 5½ : 17½, are not needed.
+
+The published site showed the same figures at `/de/votes/6440/#age-65=-19.20` on 2026-11-30.
+"Output" below gives them as section 6 of `reference_selections.py` prints them.
+
 ## Not verified
 
 - The work Svelte adds to a frame in which many fills change; the change's browser tests
@@ -249,6 +268,19 @@ a longest frame per run from 9.0 to 19.3 ms; one run failed its second measureme
   Rätoromanisch             0 to   9277, linear middle   4639, step 1     9; zero 906, smallest above zero 1, without a figure 0
   Fläche                   32 to  43861, log    middle   1185, step 1    32; zero 0, smallest above zero 32, without a figure 0
   Rinder je Einwohner       0 to   8158, log    middle     90, step 1     1; zero 128, smallest above zero 1, without a figure 0
+```
+
+`python3 reference_selections.py` on 2026-12-01, section 6 only (sections 0 to 5 now count the
+128 judged votes of the data files of 2026-11-30):
+
+```
+6. The guide's example, vote 6440 of 2021-06-13, Swiss abroad counted:
+   the official result
+  vote 6440 of 2021-06-13 (optional-referendum): municipalities remaining 2105 of 2105 with a result of their own; Swiss abroad of AG, AI, BS, FR, GE, LU, SG, TG, UR, VD, VS, ZH
+  yes 1,568,032, no 1,671,210, yes share 48.4074%, cantonal votes 4½ : 18½ (26 cantons), failed
+   65+ (end of 2020), from 581 to its upper bound at step 384: 1920
+  vote 6440 of 2021-06-13 (optional-referendum): municipalities remaining 1061 of 2105 with a result of their own; Swiss abroad of AG, AI, BS, FR, GE, LU, SG, TG, UR, VD, VS, ZH
+  yes 904,779, no 892,059, yes share 50.3540%, cantonal votes 5½ : 17½ (26 cantons), passed
 ```
 
 `python3 check_set_aside_grey.py`:
