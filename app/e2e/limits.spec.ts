@@ -33,6 +33,7 @@ import {
   ownResult,
   selectionHeading,
   selectionPlace,
+  summaryOf,
   selectionResult,
   slider,
   verdictFiguresOf,
@@ -1263,6 +1264,8 @@ test.describe('a browser without scripts', () => {
       await expect(page.locator('.limits noscript p')).toHaveText(notice);
       await expect(page.locator('.limits noscript p')).toBeVisible();
       await expect(ownResult(page)).toBeVisible();
+      await expect(summaryOf(page)).toBeVisible();
+      await expect(cantonRow(page, 'ZH')).toBeVisible();
     }
     await page.goto('de/votes/6440/');
     await expect(

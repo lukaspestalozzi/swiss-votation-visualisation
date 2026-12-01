@@ -87,9 +87,19 @@ test("the example's link: the vote's address as written, drawn as a button", asy
   );
   const look = await link.evaluate((element) => {
     const style = getComputedStyle(element);
-    return [style.borderTopWidth, style.borderTopStyle, style.textDecorationLine];
+    // A button's border, as the page draws it: the guide has no button of its own.
+    const button = document.createElement('button');
+    document.body.append(button);
+    const buttonBorder = getComputedStyle(button).borderTopColor;
+    button.remove();
+    return [
+      style.borderTopWidth,
+      style.borderTopStyle,
+      style.textDecorationLine,
+      style.borderTopColor === buttonBorder,
+    ];
   });
-  expect(look).toEqual(['1px', 'solid', 'none']);
+  expect(look).toEqual(['1px', 'solid', 'none', true]);
 });
 
 test("the example's link in French and Italian", async ({ page }) => {
