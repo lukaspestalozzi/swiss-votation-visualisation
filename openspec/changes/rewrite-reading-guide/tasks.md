@@ -39,7 +39,7 @@
   sentences; nine sections in the width test; the link's height on a touch screen. Verify: each
   test fails against the old guide where it should, and `pnpm run build && pnpm --filter app exec
   playwright test e2e/guide.spec.ts --trace off` passes.
-- [ ] 4.2 The rest of the browser tests that open the guide: site-style (contrast, width),
+- [x] 4.2 The rest of the browser tests that open the guide: site-style (contrast, width),
   small-screens (360 pixels), languages, interface-languages ("apparaît au-dessous : « Avec
   votre sélection »" is kept). Verify: `pnpm run test:e2e` passes in full.
 
