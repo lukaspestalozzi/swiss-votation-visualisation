@@ -7,6 +7,12 @@ const REMOVE_LIMIT = 'Rimuovere';
 const WITH_SELECTION = 'Con la Sua selezione';
 const MAJORITY_OF_VOTERS = 'Maggioranza del popolo';
 const MAJORITY_OF_CANTONS = 'Maggioranza dei Cantoni';
+// The controls the guide's steps name (design of rewrite-reading-guide, decision 6).
+const AGE_65 = '65 anni e più';
+const LIMITS_HEADING = 'Scegliere i Comuni';
+const ADD_LIMIT = 'Aggiungere una caratteristica';
+const BACK_TO_REAL = 'Tornare al risultato reale';
+const COMPARE_ENTRY = 'Confrontare';
 
 export const it: Texts = {
   LANGUAGE: 'it',
@@ -146,7 +152,7 @@ export const it: Texts = {
     'age-18-34': '18–34 anni',
     'age-35-49': '35–49 anni',
     'age-50-64': '50–64 anni',
-    'age-65': '65 anni e più',
+    'age-65': AGE_65,
     density: 'Abitanti per km²',
     fdp: 'PLR',
     centre: 'Il Centro (fino al 2020 PPD e PBD)',
@@ -205,7 +211,7 @@ export const it: Texts = {
 
   // The comparison of two votes (spec vote-comparison).
   COMPARE_HEADING: 'Confrontare due votazioni',
-  COMPARE_ENTRY: 'Confrontare',
+  COMPARE_ENTRY,
   FIRST_VOTE: 'Prima votazione',
   SECOND_VOTE: 'Seconda votazione',
   REAL_RESULT: 'Risultato reale',
@@ -221,11 +227,11 @@ export const it: Texts = {
   populationDate: (year) => `fine ${String(year)}`,
   censusDate: (year) => `censimento ${String(year)}`,
   limitLabel: (name, date, lower, upper) => `${name} (${date}): da ${lower} a ${upper}`,
-  LIMITS_HEADING: 'Scegliere i Comuni',
+  LIMITS_HEADING,
   THOUGHT_EXPERIMENT:
     'Un esperimento mentale: ecco come sarebbe andata la votazione se avessero votato soltanto ' +
     'i Comuni scelti.',
-  ADD_LIMIT: 'Aggiungere una caratteristica',
+  ADD_LIMIT,
   CHOOSE: '–',
   REMOVE_LIMIT,
   lowerBound: (name) => `Limite inferiore: ${name}`,
@@ -244,7 +250,7 @@ export const it: Texts = {
   remainingCount: (remaining, all) =>
     `Nella selezione: ${remaining} dei ${all} Comuni con un risultato proprio.`,
   NOTHING_REMAINS: 'Non rimane nessun Comune con un risultato proprio.',
-  BACK_TO_REAL: 'Tornare al risultato reale',
+  BACK_TO_REAL,
   CLOSE_LIST: 'Chiudere',
 
   // The reading guide (spec reading-guide).
@@ -252,44 +258,86 @@ export const it: Texts = {
   GUIDE_LINK: 'Guida alla lettura e fonti',
   GUIDE_SECTIONS: [
     {
-      heading: 'Il risultato reale',
+      heading: 'Di che cosa si tratta',
       paragraphs: [
-        'In cima alla pagina di una votazione figura il suo risultato ufficiale. È calcolato a ' +
-          'partire dalle cifre dei Comuni secondo le regole della Costituzione federale: la ' +
-          "maggioranza del popolo e, dove l'oggetto lo richiede, la maggioranza dei Cantoni.",
-        'Solo quando sceglie dei Comuni compare sotto un secondo risultato, ricalcolato: «Con ' +
-          'la Sua selezione». Il risultato reale rimane.',
+        'In una votazione popolare contano i voti di tutti i Comuni. Questo sito pone una ' +
+          'domanda ipotetica: come sarebbe andata una votazione se avesse votato solo una ' +
+          'parte dei Comuni? Per esempio solo le città, solo i Comuni con molti giovani o solo ' +
+          'quelli in cui un partito è forte.',
+        'È Lei a decidere quali Comuni contano. Il sito ricalcola subito il risultato, con le ' +
+          'stesse regole del giorno della votazione. Così vede dove un oggetto ha raccolto i ' +
+          "suoi voti e se, senza certi Comuni, l'esito sarebbe stato diverso.",
       ],
     },
     {
-      heading: 'Scegliere i Comuni',
+      heading: 'Un esempio: la legge sul CO2',
       paragraphs: [
-        'Un limite fissa per una caratteristica un valore inferiore e uno superiore. Un Comune ' +
-          'rimane solo se si trova entro tutti i limiti. Gli altri sono grigio scuro sulla ' +
-          'carta e non contano.',
-        'Il risultato è calcolato come se avessero votato soltanto i Comuni rimasti, secondo ' +
-          'le stesse regole di quello reale. Un Cantone in cui non rimane nessun Comune non ha ' +
-          'alcun voto. Per la maggioranza dei Cantoni servono allora meno voti dei Cantoni. Se ' +
-          "non rimane nessun Comune, l'oggetto è respinto.",
-        "L'indirizzo della pagina conserva la Sua selezione: chi lo apre vede la stessa selezione.",
+        'Il 13\u00a0giugno 2021 la Svizzera ha respinto di misura la legge sul CO2, con il 48.41% ' +
+          'di sì.',
+        "Supponiamo che abbia votato solo la metà più giovane dei Comuni: i 1'061 Comuni su " +
+          "2'105 in cui al massimo il 19.20% degli abitanti ha 65 anni o più. La legge sarebbe " +
+          'stata accettata, con il 50.35% di sì.',
+      ],
+      link: "Vedere l'esempio",
+      after: [
+        `In alto nella pagina c'è il risultato reale, sotto quello nuovo: «${WITH_SELECTION}». ` +
+          'Sulla carta gli altri Comuni sono grigio scuro: non contano. Sposti il punto destro ' +
+          `del cursore «${AGE_65}», e la carta e il risultato seguono subito.`,
+      ],
+    },
+    {
+      heading: 'Come procedere',
+      paragraphs: [],
+      steps: [
+        'Scelga una votazione nella pagina iniziale.',
+        `Sotto «${LIMITS_HEADING}» prema «${ADD_LIMIT}» e ne scelga una, per esempio ` +
+          `«${AGE_65}». Le caratteristiche descrivono i Comuni: quante persone vi abitano, ` +
+          'quanti anni hanno, quali partiti votano e altro ancora.',
+        'Sotto la caratteristica compare un cursore con due punti. Le barre sopra mostrano ' +
+          'quanti Comuni si trovano a ogni valore. Sposti i punti: contano solo i Comuni con ' +
+          'un valore tra i due punti.',
+        'Se vuole, aggiunga altre caratteristiche. Un Comune conta allora solo se si trova tra ' +
+          'i punti per ogni caratteristica.',
+        'Clicchi o tocchi un Comune sulla carta per vederne le caratteristiche. Il suo valore ' +
+          'è allora segnato su ogni cursore.',
+        `Con «${BACK_TO_REAL}» annulla la selezione.`,
+      ],
+      after: [
+        "L'indirizzo della pagina conserva la Sua selezione: chi lo apre vede la stessa " +
+          `selezione. Sotto «${COMPARE_ENTRY}» applica una selezione a due votazioni.`,
+      ],
+    },
+    {
+      heading: 'Leggere il risultato',
+      paragraphs: [
+        'In cima alla pagina di una votazione figura il suo risultato ufficiale. Solo quando ' +
+          'sceglie dei Comuni compare sotto un secondo risultato, ricalcolato: ' +
+          `«${WITH_SELECTION}». Il risultato reale rimane.`,
+        'Il nuovo risultato conta solo i voti dei Comuni della selezione, con le stesse regole ' +
+          "di quello reale: ci vuole la maggioranza del popolo e, dove l'oggetto lo richiede, " +
+          'la maggioranza dei Cantoni. I Comuni fuori dalla selezione sono grigio scuro sulla ' +
+          'carta.',
+        'Un Cantone in cui non rimane nessun Comune non ha alcun voto. Per la maggioranza dei ' +
+          'Cantoni servono allora meno voti dei Cantoni. Se non rimane nessun Comune, ' +
+          "l'oggetto è respinto.",
       ],
     },
     {
       heading: 'Che cosa la selezione non mostra',
       paragraphs: [
-        'La selezione mantiene o esclude interi Comuni con tutti i loro voti. Un Comune con ' +
-          'molte persone oltre i 65 anni conta con tutti i suoi voti, anche con quelli dei più ' +
-          'giovani.',
-        'Non mostra quindi come hanno votato le persone con una caratteristica, né come ' +
-          "andrebbe un'altra votazione. La selezione non è una previsione.",
+        "L'esempio non dice che i giovani hanno votato sì. La selezione mantiene o esclude " +
+          'interi Comuni con tutti i loro voti. Anche nei Comuni più giovani votano persone ' +
+          'con più di 65 anni, e i loro voti contano.',
+        'La selezione mostra quindi come hanno votato certi Comuni, non certe persone. E non è ' +
+          "una previsione: non dice nulla sull'esito di un'altra votazione.",
       ],
     },
     {
       heading: "Svizzere e Svizzeri all'estero",
       paragraphs: [
         '11 o 12 Cantoni contano separatamente i voti delle loro Svizzere e dei loro Svizzeri ' +
-          "all'estero, cioè dall'1.0% all'1.6% dei voti validi. Non abitano in alcun Comune, non " +
-          'figurano sulla carta e non hanno caratteristiche.',
+          "all'estero, cioè dall'1.0% all'1.6% dei voti validi. Queste persone non abitano in " +
+          'nessun Comune: per questo non figurano sulla carta e non hanno caratteristiche.',
         "L'interruttore «Contare le Svizzere e gli Svizzeri all'estero» determina se i loro " +
           'voti entrano nella selezione. Contano solo in un Cantone in cui rimane ancora un ' +
           'Comune.',
@@ -318,10 +366,11 @@ export const it: Texts = {
         'Gli impieghi sono quelli degli stabilimenti situati nel Comune, ovunque vivano le ' +
           'persone che li occupano. Per la lingua principale, la religione, la formazione e ' +
           "l'abitazione non esistono cifre più recenti per ogni Comune.",
-        'Un limite confronta i valori come figurano per il Comune. I limiti di «Abitanti», ' +
-          '«Abitanti per km²», «Impieghi ogni 100 abitanti», «Superficie», «Bovini per ' +
-          "abitante» e «Aziende agricole ogni 1'000 abitanti» crescono da un passo all'altro " +
-          'dello stesso fattore, perché i loro valori si estendono su più ordini di grandezza.',
+        'Un limite confronta i valori come figurano per il Comune. Per «Abitanti», «Abitanti ' +
+          'per km²», «Impieghi ogni 100 abitanti», «Superficie», «Bovini per abitante» e ' +
+          "«Aziende agricole ogni 1'000 abitanti» i valori vanno da molto piccoli a molto " +
+          'grandi. I loro cursori avanzano quindi a piccoli passi per i valori piccoli e a ' +
+          'grandi passi per quelli grandi.',
       ],
     },
   ],

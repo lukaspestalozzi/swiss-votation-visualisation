@@ -1,19 +1,22 @@
 // The reading guide (spec reading-guide), against the built site. The figures are those of
 // investigations/limits.md.
 import { expect, test, type Page } from '@playwright/test';
-import { pageHead } from './parts.ts';
+import { phone } from './fingers.ts';
+import { outcomeOf, pageHead, selectionResult } from './parts.ts';
 
 /** A section of the guide, by its heading. */
 const section = (page: Page, heading: string) =>
   page.locator('section').filter({ has: page.getByRole('heading', { name: heading }) });
 
-test('the page "Lesehilfe": its heading, the way back and its seven sections', async ({ page }) => {
+test('the page "Lesehilfe": its heading, the way back and its nine sections', async ({ page }) => {
   await page.goto('de/guide/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lesehilfe');
   await expect(page.getByRole('link', { name: 'Alle Abstimmungen' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-    'Das echte Ergebnis',
-    'Gemeinden auswählen',
+    'Worum es geht',
+    'Ein Beispiel: das CO2-Gesetz',
+    'So gehen Sie vor',
+    'So lesen Sie das Ergebnis',
     'Was die Auswahl nicht zeigt',
     'Auslandschweizerinnen und Auslandschweizer',
     'Gemeinden ohne eigenes Ergebnis oder ohne Angabe',
@@ -23,12 +26,104 @@ test('the page "Lesehilfe": its heading, the way back and its seven sections', a
   await expect(section(page, 'Quellen')).toHaveCount(1);
 });
 
+test('what the site is about: the question first', async ({ page }) => {
+  // Spec reading-guide, "What the site is about".
+  await page.goto('de/guide/');
+  await expect(page.locator('section').first().getByRole('heading')).toHaveText('Worum es geht');
+  const about = section(page, 'Worum es geht');
+  await expect(about).toContainText(
+    'Wie wäre eine Abstimmung ausgegangen, wenn nur ein Teil der Gemeinden abgestimmt hätte?',
+  );
+  await expect(about).toContainText('Sie legen fest, welche Gemeinden zählen.');
+});
+
+test('what the site is about, in French and Italian', async ({ page }) => {
+  const expected = {
+    fr: ["De quoi s'agit-il\u202f?", "C'est vous qui décidez quelles communes comptent."],
+    it: ['Di che cosa si tratta', 'È Lei a decidere quali Comuni contano.'],
+  };
+  for (const [language, [heading, sentence]] of Object.entries(expected)) {
+    await page.goto(`${language}/guide/`);
+    await expect(page.locator('section').first().getByRole('heading')).toHaveText(heading);
+    await expect(section(page, heading)).toContainText(sentence);
+  }
+});
+
+test('the example on 2026-11-30: the CO2 law, rejected, and passed with the younger half', async ({
+  page,
+}) => {
+  // Spec reading-guide, "The example"; investigations/limits.md, 9.
+  await page.goto('de/guide/');
+  const example = section(page, 'Ein Beispiel: das CO2-Gesetz');
+  await expect(example).toContainText(
+    'Am 13.\u00a0Juni 2021 lehnte die Schweiz das CO2-Gesetz knapp ab, mit 48.41% Ja.',
+  );
+  await expect(example).toContainText(
+    "die 1'061 von 2'105 Gemeinden, in denen höchstens 19.20% der Einwohner 65 Jahre oder " +
+      'älter sind. Dann wäre das Gesetz angenommen worden, mit 50.35% Ja.',
+  );
+});
+
+test("the example's link opens the vote's page with the selection", async ({ page }) => {
+  await page.goto('de/guide/');
+  await page.getByRole('link', { name: 'Das Beispiel ansehen' }).click();
+  await expect(page).toHaveURL(/\/de\/votes\/6440\/#age-65=-19\.20$/);
+  const selected = selectionResult(page);
+  await expect(outcomeOf(selected)).toHaveText('Angenommen');
+  await expect(selected).toContainText('50.35%');
+  await expect(page.locator('body')).toContainText(
+    "In der Auswahl: 1'061 von 2'105 Gemeinden mit eigenem Ergebnis.",
+  );
+});
+
+test("the example's link in French and Italian", async ({ page }) => {
+  const links = { fr: "Voir l'exemple", it: "Vedere l'esempio" };
+  for (const [language, name] of Object.entries(links)) {
+    await page.goto(`${language}/guide/`);
+    await page.getByRole('link', { name }).click();
+    await expect(page).toHaveURL(new RegExp(`/${language}/votes/6440/#age-65=-19\\.20$`));
+  }
+});
+
+test("the steps on a vote's page, with the names of its controls", async ({ page }) => {
+  // Spec reading-guide, "The steps on a vote's page".
+  await page.goto('de/guide/');
+  const steps = section(page, 'So gehen Sie vor').locator('ol > li');
+  await expect(steps).toHaveCount(6);
+  const all = section(page, 'So gehen Sie vor').locator('ol');
+  for (const name of [
+    '«Merkmal hinzufügen»',
+    '«65 Jahre und älter»',
+    '«Zurück zum echten Ergebnis»',
+  ]) {
+    await expect(all).toContainText(name);
+  }
+  await expect(all).toContainText(
+    'Es zählen nur die Gemeinden, deren Wert zwischen den beiden Punkten liegt.',
+  );
+});
+
+test('the steps in French and Italian name the controls as the page labels them', async ({
+  page,
+}) => {
+  const expected = {
+    fr: ['Comment procéder', 'Ajouter une caractéristique', 'Retour au vrai résultat'],
+    it: ['Come procedere', 'Aggiungere una caratteristica', 'Tornare al risultato reale'],
+  };
+  for (const [language, [heading, ...names]] of Object.entries(expected)) {
+    await page.goto(`${language}/guide/`);
+    for (const name of names) {
+      await expect(section(page, heading).locator('ol')).toContainText(name);
+    }
+  }
+});
+
 test('the real result: the official result first', async ({ page }) => {
   await page.goto('de/guide/');
-  await expect(section(page, 'Das echte Ergebnis')).toContainText(
+  await expect(section(page, 'So lesen Sie das Ergebnis')).toContainText(
     'Oben auf der Seite einer Abstimmung steht ihr amtliches Ergebnis.',
   );
-  await expect(section(page, 'Das echte Ergebnis')).toContainText('Mit Ihrer Auswahl');
+  await expect(section(page, 'So lesen Sie das Ergebnis')).toContainText('Mit Ihrer Auswahl');
 });
 
 test("Where the selection's result stands: below the real one, in three languages", async ({
@@ -37,17 +132,17 @@ test("Where the selection's result stands: below the real one, in three language
   // The first section of each guide, and its sentence on the second result.
   const sentences = {
     de: [
-      'Das echte Ergebnis',
+      'So lesen Sie das Ergebnis',
       'Erst wenn Sie Gemeinden auswählen, steht darunter ein zweites, neu berechnetes ' +
         'Ergebnis: «Mit Ihrer Auswahl».',
     ],
     fr: [
-      'Le vrai résultat',
+      'Lire le résultat',
       "Ce n'est que lorsque vous choisissez des communes qu'un second résultat, recalculé, " +
         'apparaît au-dessous\u00a0: «\u00a0Avec votre sélection\u00a0».',
     ],
     it: [
-      'Il risultato reale',
+      'Leggere il risultato',
       'Solo quando sceglie dei Comuni compare sotto un secondo risultato, ricalcolato: «Con la ' +
         'Sua selezione».',
     ],
@@ -69,9 +164,9 @@ test('the guide is one column of text, at most 42rem wide', async ({ page }) => 
       .locator(selector)
       .evaluateAll((parts) => parts.map((part) => part.getBoundingClientRect().width));
   const sections = await widths('section');
-  expect(sections).toHaveLength(7);
+  expect(sections).toHaveLength(9);
   expect(Math.max(...sections)).toBe(672);
-  expect(Math.max(...(await widths('section p')))).toBeLessThanOrEqual(640);
+  expect(Math.max(...(await widths('section p, section li')))).toBeLessThanOrEqual(640);
   // One column: each section begins at the page's left edge.
   const lefts = await page
     .locator('h1, section')
@@ -81,21 +176,21 @@ test('the guide is one column of text, at most 42rem wide', async ({ page }) => 
 
 test('how a selection works: the rule in plain words', async ({ page }) => {
   await page.goto('de/guide/');
-  const rule = section(page, 'Gemeinden auswählen');
-  await expect(rule).toContainText(
-    'Eine Gemeinde bleibt nur, wenn sie innerhalb aller Grenzen liegt.',
-  );
+  const rule = section(page, 'So lesen Sie das Ergebnis');
   await expect(rule).toContainText(
     'Ein Kanton, in dem keine Gemeinde übrig ist, hat keine Standesstimme.',
   );
   await expect(rule).toContainText('dunkelgrau');
+  await expect(section(page, 'So gehen Sie vor')).toContainText(
+    'Eine Gemeinde zählt dann nur, wenn sie bei jedem Merkmal zwischen den Punkten liegt.',
+  );
 });
 
 test('The sentence in the guide: the address holds the selection', async ({ page }) => {
   // Spec reading-guide, "Sharing a selection explained".
   await page.goto('de/guide/');
-  await expect(section(page, 'Gemeinden auswählen').locator('p').last()).toHaveText(
-    'Die Adresse der Seite hält Ihre Auswahl fest: Wer sie öffnet, sieht dieselbe Auswahl.',
+  await expect(section(page, 'So gehen Sie vor').locator('ol + p')).toHaveText(
+    /^Die Adresse der Seite hält Ihre Auswahl fest: Wer sie öffnet, sieht dieselbe Auswahl\. /,
   );
 });
 
@@ -104,10 +199,14 @@ test('what a selection does not show: municipalities, not people, and no forecas
 }) => {
   await page.goto('de/guide/');
   const not = section(page, 'Was die Auswahl nicht zeigt');
-  await expect(not).toContainText(
-    'Eine Gemeinde mit vielen über 65-Jährigen zählt mit allen ihren Stimmen, auch mit denen der Jüngeren.',
-  );
-  await expect(not).toContainText('Die Auswahl ist keine Prognose.');
+  for (const sentence of [
+    'Das Beispiel heisst nicht, dass die Jungen Ja gestimmt haben.',
+    'Die Auswahl behält oder streicht ganze Gemeinden mit allen ihren Stimmen.',
+    'Die Auswahl zeigt also, wie bestimmte Gemeinden gestimmt haben, nicht bestimmte Menschen.',
+    'keine Prognose',
+  ]) {
+    await expect(not).toContainText(sentence);
+  }
 });
 
 test('the Swiss abroad explained: they count only where a municipality remains', async ({
@@ -146,7 +245,7 @@ test('Jobs and farmland without a figure', async ({ page }) => {
   );
 });
 
-test('the characteristics explained: the dates of their figures, the six logarithmic tracks', async ({
+test('the characteristics explained: the dates of their figures, the six sliders of fine and coarse steps', async ({
   page,
 }) => {
   await page.goto('de/guide/');
@@ -161,9 +260,10 @@ test('the characteristics explained: the dates of their figures, the six logarit
     'Eine Grenze vergleicht die Werte so, wie sie bei der Gemeinde angezeigt sind.',
   );
   await expect(characteristics).toContainText(
-    'Die Grenzen von «Einwohner», «Einwohner je km²», «Arbeitsplätze je 100 Einwohner», ' +
-      "«Fläche», «Rinder je Einwohner» und «Landwirtschaftsbetriebe je 1'000 Einwohner» wachsen " +
-      'von Schritt zu Schritt um den gleichen Faktor',
+    'Bei «Einwohner», «Einwohner je km²», «Arbeitsplätze je 100 Einwohner», «Fläche», ' +
+      "«Rinder je Einwohner» und «Landwirtschaftsbetriebe je 1'000 Einwohner» reichen die Werte " +
+      'von sehr klein bis sehr gross. Ihre Regler machen darum bei kleinen Werten feine Schritte ' +
+      'und bei grossen grobe.',
   );
 });
 
@@ -331,4 +431,16 @@ test("the summaries of the votes named as the site's own, in three languages", a
     const sources = section(page, headings[language as keyof typeof headings]);
     for (const part of parts) await expect(sources).toContainText(part);
   }
+});
+
+test.describe('on a phone', () => {
+  test.use(phone);
+
+  test("the example's link is at least 44 pixels high", async ({ page }) => {
+    // As the link to the explanations (spec small-screens; design of rewrite-reading-guide,
+    // decision 7).
+    await page.goto('de/guide/');
+    const box = await page.getByRole('link', { name: 'Das Beispiel ansehen' }).boundingBox();
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+  });
 });

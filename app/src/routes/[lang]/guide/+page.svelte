@@ -1,13 +1,21 @@
 <script lang="ts">
   import { asset, resolve } from '$app/paths';
+  import type { ResolvedPathname } from '$app/types';
+  import { GUIDE_EXAMPLE } from '../../../lib/guide-example.ts';
   import { textsOf } from '../../../lib/texts/index.ts';
   import type { PageProps } from './$types';
 
-  // The reading guide (spec reading-guide): that a selection is a thought experiment, how it
-  // works, and the sources of everything the site shows. It is one column of text (design of
+  // The reading guide (spec reading-guide): the site's question, an example with its link, the
+  // steps on a vote's page, how to read a selection's result and what it does not show, then the
+  // details and the sources of everything the site shows. It is one column of text (design of
   // redesign-site, decision 27).
   let { data }: PageProps = $props();
   const t = $derived(textsOf(data.lang));
+  // The example's vote with its selection after `#` (design of rewrite-reading-guide, decision 5).
+  // A hash leaves the path that `resolve` gave as it was.
+  const example = $derived(
+    `${resolve('/[lang]/votes/[id]', { lang: data.lang, id: String(GUIDE_EXAMPLE.vote) })}#${GUIDE_EXAMPLE.selection}` as ResolvedPathname,
+  );
 </script>
 
 <svelte:head>
@@ -21,6 +29,19 @@
     <section>
       <h2>{section.heading}</h2>
       {#each section.paragraphs as paragraph (paragraph)}
+        <p>{paragraph}</p>
+      {/each}
+      {#if section.steps}
+        <ol>
+          {#each section.steps as step (step)}
+            <li>{step}</li>
+          {/each}
+        </ol>
+      {/if}
+      {#if section.link}
+        <p class="example"><a href={example}>{section.link}</a></p>
+      {/if}
+      {#each section.after ?? [] as paragraph (paragraph)}
         <p>{paragraph}</p>
       {/each}
     </section>
@@ -52,9 +73,28 @@
     margin: 0 0 0.75rem;
     font-size: 1.5rem;
   }
-  p {
+  p,
+  li {
     margin: 0.75rem 0 0;
     font-size: 1.0625rem;
     line-height: 1.6;
+  }
+  /* A step's text keeps a paragraph's width, 40rem (app.css). */
+  ol {
+    max-width: 40rem;
+    margin: 0.75rem 0 0;
+    padding-left: 1.5rem;
+  }
+  li {
+    margin-top: 0.5rem;
+  }
+  /* The example's link, a paragraph of its own; on a touch screen at least 44 pixels high, as
+     the link to the explanations (spec small-screens). */
+  @media (pointer: coarse) {
+    .example a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
   }
 </style>
