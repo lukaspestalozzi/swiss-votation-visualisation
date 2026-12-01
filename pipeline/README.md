@@ -58,7 +58,12 @@ day), and again when the Federal Chancellery has validated them (some weeks late
    table or a new election (the population in August or September, the farms in spring), and
    changes lines when it revises the figures of a year.
 5. Run `./scripts/verify-local.sh`: among its steps, a test runs the calculation over every
-   vote of the data files.
+   vote of the data files. Another, `app/src/lib/guide-example.test.ts`, recomputes the guide's
+   example (the CO2 law of 2021-06-13 with the residents of 65 or older up to 19.20%). When an
+   update moves one of its figures, typically with a new list of municipalities, that test
+   fails and names the figure: write the new figures into the example in `app/src/lib/texts/`
+   (`de.ts`, `fr.ts`, `it.ts`) and into `investigations/limits.md`, answer 9, and reread the
+   story, which must still be true.
 6. Commit the data files and open a pull request.
 
 `--reuse-downloads` uses the files in `pipeline/downloads/` where they are there instead of

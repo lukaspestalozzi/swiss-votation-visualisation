@@ -2,7 +2,7 @@
 
 ## 1. The example's figures
 
-- [ ] 1.1 `investigations/limits/reference_selections.py`: the example as a named selection:
+- [x] 1.1 `investigations/limits/reference_selections.py`: the example as a named selection:
   vote 6440, `age-65` with its upper bound at the step nearest 19.20% and the Swiss abroad
   counted. `investigations/limits.md`: answer 9, "The guide's example", with the figures and the
   new lines of "Output". Verify: `python3 investigations/limits/reference_selections.py` prints
@@ -11,7 +11,7 @@
 
 ## 2. The example in the app
 
-- [ ] 2.1 `app/src/lib/guide-example.ts`: the vote's id and the hash `age-65=-19.20` (design,
+- [x] 2.1 `app/src/lib/guide-example.ts`: the vote's id and the hash `age-65=-19.20` (design,
   decision 5). Write a unit test that recomputes the four figures from the data files with
   `characteristics.ts`, `limits.ts`, `selection.ts` and the calculation. It checks that each
   language's example section holds each figure as `format.ts` writes it, and that the two
@@ -20,19 +20,19 @@
 
 ## 3. The texts and the page
 
-- [ ] 3.1 `texts/index.ts`: `GuideSection` with optional `steps`, `link` and `after` (decision
+- [x] 3.1 `texts/index.ts`: `GuideSection` with optional `steps`, `link` and `after` (decision
   7). In `de.ts`, `fr.ts` and `it.ts`, the guide's sections as the design gives them. The steps
   are built from the controls' constants (decision 6), and the French texts take the
   Confederation's spaces. Verify: `pnpm run check` passes; `pnpm run test` passes, including the
   French spaces' test and `guide-example.test.ts`.
-- [ ] 3.2 `guide/+page.svelte`: the list as `<ol>` in the paragraphs' size, and the example's link
+- [x] 3.2 `guide/+page.svelte`: the list as `<ol>` in the paragraphs' size, and the example's link
   from `guide-example.ts` through `resolve` plus the hash, at least 44 pixels high on a touch
   screen. Verify: `pnpm run build`, then open `/de/guide/` and follow the link. The vote's page
   shows "Mit Ihrer Auswahl: Angenommen, 50.35%".
 
 ## 4. The browser tests
 
-- [ ] 4.1 `app/e2e/guide.spec.ts`: the nine headings; the scenarios of the spec delta, one test
+- [x] 4.1 `app/e2e/guide.spec.ts`: the nine headings; the scenarios of the spec delta, one test
   at a time (what the site is about, the example and its link in three languages, the steps and
   their controls' names, the real result, the rule, municipalities not people, the Swiss abroad,
   the characteristics' sliders, the sentence on the address); the reworded French and Italian
