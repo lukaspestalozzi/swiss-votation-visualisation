@@ -7,6 +7,12 @@ const REMOVE_LIMIT = 'Retirer';
 const WITH_SELECTION = 'Avec votre sélection';
 const MAJORITY_OF_VOTERS = 'Majorité du peuple';
 const MAJORITY_OF_CANTONS = 'Majorité des cantons';
+// The controls the guide's steps name (design of rewrite-reading-guide, decision 6).
+const AGE_65 = '65 ans et plus';
+const LIMITS_HEADING = 'Choisir des communes';
+const ADD_LIMIT = 'Ajouter une caractéristique';
+const BACK_TO_REAL = 'Retour au vrai résultat';
+const COMPARE_ENTRY = 'Comparer';
 
 export const fr: Texts = {
   LANGUAGE: 'fr',
@@ -147,7 +153,7 @@ export const fr: Texts = {
     'age-18-34': '18–34 ans',
     'age-35-49': '35–49 ans',
     'age-50-64': '50–64 ans',
-    'age-65': '65 ans et plus',
+    'age-65': AGE_65,
     density: 'Habitants par km²',
     fdp: 'PLR',
     centre: "Le Centre (jusqu'en 2020 PDC et PBD)",
@@ -206,7 +212,7 @@ export const fr: Texts = {
 
   // The comparison of two votes (spec vote-comparison).
   COMPARE_HEADING: 'Comparer deux votations',
-  COMPARE_ENTRY: 'Comparer',
+  COMPARE_ENTRY,
   FIRST_VOTE: 'Première votation',
   SECOND_VOTE: 'Deuxième votation',
   REAL_RESULT: 'Vrai résultat',
@@ -223,11 +229,11 @@ export const fr: Texts = {
   populationDate: (year) => `fin ${String(year)}`,
   censusDate: (year) => `recensement ${String(year)}`,
   limitLabel: (name, date, lower, upper) => `${name} (${date})\u00a0: de ${lower} à ${upper}`,
-  LIMITS_HEADING: 'Choisir des communes',
+  LIMITS_HEADING,
   THOUGHT_EXPERIMENT:
     "Une expérience de pensée\u00a0: voici l'issue qu'aurait eue la votation si seules les communes " +
     'choisies avaient voté.',
-  ADD_LIMIT: 'Ajouter une caractéristique',
+  ADD_LIMIT,
   CHOOSE: '–',
   REMOVE_LIMIT,
   lowerBound: (name) => `Limite inférieure\u00a0: ${name}`,
@@ -248,7 +254,7 @@ export const fr: Texts = {
   remainingCount: (remaining, all) =>
     `Dans la sélection\u00a0: ${remaining} des ${all} communes avec un résultat propre.`,
   NOTHING_REMAINS: 'Il ne reste aucune commune avec un résultat propre.',
-  BACK_TO_REAL: 'Retour au vrai résultat',
+  BACK_TO_REAL,
   CLOSE_LIST: 'Fermer',
 
   // The reading guide (spec reading-guide).
@@ -256,44 +262,92 @@ export const fr: Texts = {
   GUIDE_LINK: 'Guide de lecture et sources',
   GUIDE_SECTIONS: [
     {
-      heading: 'Le vrai résultat',
+      heading: "De quoi s'agit-il\u202f?",
       paragraphs: [
-        "En haut de la page d'une votation figure son résultat officiel. Il est calculé à " +
-          'partir des chiffres des communes selon les règles de la Constitution fédérale\u00a0: la ' +
-          "majorité du peuple et, là où l'objet le requiert, la majorité des cantons.",
-        "Ce n'est que lorsque vous choisissez des communes qu'un second résultat, recalculé, " +
-          'apparaît au-dessous\u00a0: «\u00a0Avec votre sélection\u00a0». Le vrai résultat reste affiché.',
+        "Lors d'une votation populaire, les voix de toutes les communes comptent. Ce site pose " +
+          "une question hypothétique\u00a0: quelle aurait été l'issue d'une votation si seule " +
+          'une partie des communes avait voté\u202f? Par exemple seulement les villes, ' +
+          'seulement les communes où vivent beaucoup de jeunes, ou seulement celles où un ' +
+          'parti est fort.',
+        "C'est vous qui décidez quelles communes comptent. Le site recalcule aussitôt le " +
+          'résultat, selon les mêmes règles que le jour du vote. Vous voyez ainsi où un objet ' +
+          "a trouvé ses voix, et s'il aurait connu une autre issue sans certaines communes.",
       ],
     },
     {
-      heading: 'Choisir des communes',
+      heading: 'Un exemple\u00a0: la loi sur le CO2',
       paragraphs: [
-        'Une limite fixe pour une caractéristique une valeur inférieure et une valeur ' +
-          "supérieure. Une commune ne reste que si elle se trouve à l'intérieur de toutes les " +
-          'limites. Les autres sont en gris foncé sur la carte et ne comptent pas.',
-        'Le résultat est calculé comme si seules les communes restantes avaient voté, selon ' +
-          "les mêmes règles que le vrai. Un canton dans lequel il ne reste aucune commune n'a " +
-          'pas de voix. La majorité des cantons requiert alors moins de voix des cantons. ' +
-          "S'il ne reste aucune commune, l'objet est rejeté.",
-        "L'adresse de la page retient votre sélection\u00a0: qui l'ouvre voit la même sélection.",
+        'Le 13\u00a0juin 2021, la Suisse a rejeté de justesse la loi sur le CO2, avec 48.41% de oui.',
+        "Supposons que seule la moitié la plus jeune des communes ait voté\u00a0: les 1'061 " +
+          "communes sur 2'105 où 19.20% des habitants au plus ont 65 ans ou plus. La loi " +
+          'aurait alors été acceptée, avec 50.35% de oui.',
+      ],
+      link: "Voir l'exemple",
+      after: [
+        'En haut de la page figure le vrai résultat, au-dessous le nouveau\u00a0: ' +
+          `«\u00a0${WITH_SELECTION}\u00a0». Sur la carte, les autres communes sont en gris ` +
+          'foncé\u00a0: elles ne comptent pas. Déplacez le point de droite du curseur ' +
+          `«\u00a0${AGE_65}\u00a0», et la carte et le résultat suivent aussitôt.`,
+      ],
+    },
+    {
+      heading: 'Comment procéder',
+      paragraphs: [],
+      steps: [
+        "Choisissez une votation sur la page d'accueil.",
+        `Sous «\u00a0${LIMITS_HEADING}\u00a0», appuyez sur «\u00a0${ADD_LIMIT}\u00a0» et ` +
+          `choisissez-en une, par exemple «\u00a0${AGE_65}\u00a0». Les caractéristiques ` +
+          'décrivent les communes\u00a0: combien de personnes y vivent, leur âge, les partis ' +
+          "qu'elles élisent, et d'autres encore.",
+        'Sous la caractéristique apparaît un curseur à deux points. Les barres au-dessus ' +
+          'montrent combien de communes se trouvent à chaque valeur. Déplacez les ' +
+          'points\u00a0: seules comptent les communes dont la valeur se situe entre les deux ' +
+          'points.',
+        "Ajoutez d'autres caractéristiques si vous le souhaitez. Une commune ne compte alors " +
+          'que si elle se situe entre les points pour chaque caractéristique.',
+        'Cliquez ou touchez une commune sur la carte pour voir ses caractéristiques. Sa valeur ' +
+          'est alors marquée sur chaque curseur.',
+        `«\u00a0${BACK_TO_REAL}\u00a0» annule la sélection.`,
+      ],
+      after: [
+        "L'adresse de la page retient votre sélection\u00a0: qui l'ouvre voit la même " +
+          `sélection. Sous «\u00a0${COMPARE_ENTRY}\u00a0», vous appliquez une sélection à deux ` +
+          'votations.',
+      ],
+    },
+    {
+      heading: 'Lire le résultat',
+      paragraphs: [
+        "En haut de la page d'une votation figure son résultat officiel. Ce n'est que lorsque " +
+          "vous choisissez des communes qu'un second résultat, recalculé, apparaît " +
+          `au-dessous\u00a0: «\u00a0${WITH_SELECTION}\u00a0». Le vrai résultat reste affiché.`,
+        'Le nouveau résultat ne compte que les voix des communes de la sélection, selon les ' +
+          "mêmes règles que le vrai\u00a0: il faut la majorité du peuple et, là où l'objet le " +
+          'requiert, la majorité des cantons. Les communes hors de la sélection sont en gris ' +
+          'foncé sur la carte.',
+        "Un canton dans lequel il ne reste aucune commune n'a pas de voix. La majorité des " +
+          "cantons requiert alors moins de voix des cantons. S'il ne reste aucune commune, " +
+          "l'objet est rejeté.",
       ],
     },
     {
       heading: 'Ce que la sélection ne montre pas',
       paragraphs: [
-        'La sélection garde ou écarte des communes entières avec toutes leurs voix. Une ' +
-          'commune où vivent beaucoup de personnes de plus de 65 ans compte avec toutes ses ' +
-          'voix, y compris celles des plus jeunes.',
-        'Elle ne montre donc pas comment les personnes ayant une caractéristique ont voté, ni ' +
-          "comment une autre votation se terminerait. La sélection n'est pas une prévision.",
+        "L'exemple ne dit pas que les jeunes ont voté oui. La sélection garde ou écarte des " +
+          'communes entières avec toutes leurs voix. Dans les communes plus jeunes aussi, des ' +
+          'personnes de plus de 65 ans votent, et leurs voix comptent.',
+        'La sélection montre donc comment certaines communes ont voté, et non certaines ' +
+          "personnes. Et ce n'est pas une prévision\u00a0: elle ne dit rien de l'issue d'une " +
+          'autre votation.',
       ],
     },
     {
       heading: "Suissesses et Suisses de l'étranger",
       paragraphs: [
         '11 ou 12 cantons comptent séparément les voix de leurs Suissesses et Suisses de ' +
-          "l'étranger, soit 1.0% à 1.6% des voix valables. Ils n'habitent dans aucune commune, ne " +
-          "figurent pas sur la carte et n'ont pas de caractéristiques.",
+          "l'étranger, soit 1.0% à 1.6% des voix valables. Ces personnes n'habitent dans " +
+          "aucune commune\u00a0: elles ne figurent donc pas sur la carte et n'ont pas de " +
+          'caractéristiques.',
         "Le commutateur «\u00a0Compter les Suissesses et Suisses de l'étranger\u00a0» détermine si leurs " +
           'voix entrent dans la sélection. Elles ne comptent que dans un canton où il reste ' +
           'encore une commune.',
@@ -323,11 +377,12 @@ export const fr: Texts = {
         'Les emplois sont ceux des établissements situés dans la commune, où que vivent les ' +
           'personnes qui les occupent. Pour la langue principale, la religion, la formation et ' +
           "le logement, il n'existe pas de chiffres plus récents pour chaque commune.",
-        "Une limite compare les valeurs telles qu'elles figurent pour la commune. Les limites " +
-          'de «\u00a0Habitants\u00a0», «\u00a0Habitants par km²\u00a0», «\u00a0Emplois pour 100 habitants\u00a0», «\u00a0Surface\u00a0», ' +
-          "«\u00a0Bovins par habitant\u00a0» et «\u00a0Exploitations agricoles pour 1'000 habitants\u00a0» croissent " +
-          "d'un pas à l'autre du même facteur, parce que leurs valeurs s'étendent sur plusieurs " +
-          'ordres de grandeur.',
+        "Une limite compare les valeurs telles qu'elles figurent pour la commune. Pour " +
+          '«\u00a0Habitants\u00a0», «\u00a0Habitants par km²\u00a0», «\u00a0Emplois pour 100 ' +
+          'habitants\u00a0», «\u00a0Surface\u00a0», «\u00a0Bovins par habitant\u00a0» et ' +
+          "«\u00a0Exploitations agricoles pour 1'000 habitants\u00a0», les valeurs vont du " +
+          'très petit au très grand. Leurs curseurs avancent donc à petits pas pour les ' +
+          'petites valeurs et à grands pas pour les grandes.',
       ],
     },
   ],

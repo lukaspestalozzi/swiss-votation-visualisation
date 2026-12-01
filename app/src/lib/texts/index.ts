@@ -71,6 +71,11 @@ export type CharacteristicGroup =
 export interface GuideSection {
   readonly heading: string;
   readonly paragraphs: readonly string[];
+  // After the paragraphs: the steps of a vote's page as a numbered list, or the text of the
+  // example's link (design of rewrite-reading-guide, decision 7); then further paragraphs.
+  readonly steps?: readonly string[];
+  readonly link?: string;
+  readonly after?: readonly string[];
 }
 
 export interface Texts {
