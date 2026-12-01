@@ -53,8 +53,8 @@ test("each language's example states the figures the data files give", () => {
     const real = judgedOfFile('the example', file, majorities, t);
     const selected = withSelection(entries, majorities, remaining, abroadCounted, t).result;
     // The story the texts tell: the law failed, and with the selection it passes.
-    expect(real.outcomeSide).toBe('no');
-    expect(selected.outcomeSide).toBe('yes');
+    expect(real.outcomeSide, 'the guide says the law failed').toBe('no');
+    expect(selected.outcomeSide, 'the guide says the law passes with the selection').toBe('yes');
     const section = t.GUIDE_SECTIONS.find((candidate) => candidate.link !== undefined);
     if (section === undefined) throw new Error(`no example in ${language}`);
     const text = section.paragraphs.join(' ');
