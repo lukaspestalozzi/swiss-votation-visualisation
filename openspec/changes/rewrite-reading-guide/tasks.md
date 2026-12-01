@@ -45,7 +45,7 @@
 
 ## 5. Docs
 
-- [ ] 5.1 `pipeline/README.md`: after an update that changes the list of municipalities, if
+- [x] 5.1 `pipeline/README.md`: after an update that changes the list of municipalities, if
   `guide-example.test.ts` fails, update the example's figures in the three texts and
   `investigations/limits.md`, 9. `docs/roadmap.md`: a row for this change, off-roadmap.
   `CLAUDE.md`: the guide's lines in the code map (`+page.svelte`, `texts/`), the new
