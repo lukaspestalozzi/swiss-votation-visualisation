@@ -138,12 +138,11 @@ a vote's page are the official result, and that a recalculated result appears be
 ### Requirement: How a selection works
 
 The section "So lesen Sie das Ergebnis" SHALL say: the selection's result counts only the votes
-of the municipalities in the selection, by the same rules as the real one, the majority of the
-voters and, where the vote needs it, of the cantons; the others are dark grey on the map; a
-canton with no municipality left has no cantonal vote, so fewer cantonal votes make the
-majority; and when nothing remains, the vote fails. The section "So gehen Sie vor" SHALL say
-that with several characteristics a municipality counts only when it lies between the points of
-every one.
+of the selected municipalities, by the real rules, the majority of the voters and, where needed,
+of the cantons; the others are dark grey on the map; a canton with no municipality left
+has no cantonal vote, so fewer make the majority; and with none left, the vote fails. "So gehen
+Sie vor" SHALL say that with several characteristics a municipality counts only between the
+points of every one.
 
 #### Scenario: The rule in plain words
 
@@ -187,8 +186,8 @@ The section "Die Merkmale" SHALL say that a vote takes the population, the jobs,
 the farms of the last year before its day, or the newest published before that, the last National
 Council election before it, the census of 2000 and the area of 2026; that jobs count where the
 workplace is; that a limit compares a value as the panel writes it; and that the sliders of the
-six characteristics whose values span very small to very large take fine steps at small values
-and coarse ones at large values.
+six characteristics whose values span orders of magnitude take fine steps at small values and
+coarse ones at large.
 
 #### Scenario: The dates of the figures
 

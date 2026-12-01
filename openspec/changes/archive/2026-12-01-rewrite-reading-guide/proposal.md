@@ -73,8 +73,8 @@ in `docs/roadmap.md`.
 ## Non-goals
 
 - No hint, tour or example on the start page or on a vote's page itself, with scripts, even
-  though the test persons got lost there. That would be a separate change once the guide has been tried (see
-  design, Open Questions).
+  though the test persons got lost there. That would be a separate change once the guide has
+  been tried (see design, Open Questions).
 - No pictures or screenshots in the guide (Q, 2026-11-30).
 - One example only. There is no second one for the cantonal majority (Q, 2026-11-30).
 - No change to the sources, the facts of the reference sections or the sentence at the limits.
