@@ -76,6 +76,22 @@ test("the example's link opens the vote's page with the selection", async ({ pag
   );
 });
 
+test("the example's link: the vote's address as written, drawn as a button", async ({ page }) => {
+  // Design of rewrite-reading-guide, decisions 9 and 11: a border as the site's buttons, no
+  // underline, and the address with its final slash before the selection.
+  await page.goto('de/guide/');
+  const link = page.getByRole('link', { name: 'Das Beispiel ansehen' });
+  await expect(link).toHaveAttribute(
+    'href',
+    '/swiss-votation-visualisation/de/votes/6440/#age-65=-19.20',
+  );
+  const look = await link.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return [style.borderTopWidth, style.borderTopStyle, style.textDecorationLine];
+  });
+  expect(look).toEqual(['1px', 'solid', 'none']);
+});
+
 test("the example's link in French and Italian", async ({ page }) => {
   const links = { fr: "Voir l'exemple", it: "Vedere l'esempio" };
   for (const [language, name] of Object.entries(links)) {

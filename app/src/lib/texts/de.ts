@@ -250,6 +250,8 @@ export const de: Texts = {
     `In der Auswahl: ${remaining} von ${all} Gemeinden mit eigenem Ergebnis.`,
   NOTHING_REMAINS: 'Keine Gemeinde mit eigenem Ergebnis ist übrig.',
   BACK_TO_REAL,
+  NEEDS_SCRIPT:
+    'Ohne JavaScript zeigt diese Seite nur das echte Ergebnis. Um Gemeinden auszuwählen, schalten Sie JavaScript ein.',
   CLOSE_LIST: 'Schliessen',
 
   // The reading guide (spec reading-guide).

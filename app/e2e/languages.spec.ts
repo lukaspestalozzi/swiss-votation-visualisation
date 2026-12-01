@@ -45,7 +45,7 @@ test.describe('the switch in a narrow window', () => {
     await page.goto('de/votes/5960/');
     const languages = switchOf(page);
     const french = languages.getByRole('link', { name: 'FR – Français', exact: true });
-    await expect(french).toHaveAttribute('href', /\/fr\/votes\/5960\/?$/);
+    await expect(french).toHaveAttribute('href', /\/fr\/votes\/5960\/$/);
     await expect(languages.getByRole('link', { name: 'IT – Italiano', exact: true })).toHaveCount(
       1,
     );
@@ -81,6 +81,30 @@ test('the switch in a wide window writes the names, and no code', async ({ page 
   ]);
 });
 
+test('the switch links to the addresses as written, ending in "/", the hash after it', async ({
+  page,
+}) => {
+  // Spec interface-languages, "The switch's addresses"; design of rewrite-reading-guide,
+  // decision 11. The switch loads the page anew, and a server answers an address without its
+  // final slash with a redirect.
+  const hrefs = () =>
+    switchOf(page)
+      .getByRole('link')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  for (const [path, french] of [
+    ['de/', '/fr/'],
+    ['de/guide/', '/fr/guide/'],
+    ['de/compare/', '/fr/compare/'],
+    ['de/votes/5960/', '/fr/votes/5960/'],
+  ]) {
+    await page.goto(path);
+    expect(await hrefs()).toContain(`/swiss-votation-visualisation${french}`);
+  }
+  await page.goto('de/votes/6440/#age-65=-19.20');
+  await expect(selectionResult(page)).toBeVisible();
+  expect(await hrefs()).toContain('/swiss-votation-visualisation/it/votes/6440/#age-65=-19.20');
+});
+
 test('the switch on the start page and the guide: the others are links, the own is not', async ({
   page,
 }) => {
@@ -89,14 +113,14 @@ test('the switch on the start page and the guide: the others are links, the own 
     const languages = switchOf(page);
     await expect(languages).toHaveText(/Deutsch\s*Français\s*Italiano/);
     const target = path.replace(/^it\//, '');
-    // A link of the switch has no final slash (resolve); the page is the same with it.
+    // A link of the switch ends with the final slash, as the page's address is written.
     await expect(languages.getByRole('link', { name: 'Deutsch' })).toHaveAttribute(
       'href',
-      new RegExp(`/de/${target}?$`),
+      new RegExp(`/de/${target}$`),
     );
     await expect(languages.getByRole('link', { name: 'Français' })).toHaveAttribute(
       'href',
-      new RegExp(`/fr/${target}?$`),
+      new RegExp(`/fr/${target}$`),
     );
     await expect(languages.getByRole('link', { name: 'Italiano' })).toHaveCount(0);
     await expect(languages.locator('[aria-current="page"]')).toHaveText('Italiano');

@@ -35,7 +35,8 @@
 <!-- The panel (spec result-map, "The characteristics of a municipality"; design of redesign-site,
      decision 17): its groups in columns, a line a row of its name, a bar where its value is a
      share, and its value. A line's text is "name: value": the colon is read, and not seen. -->
-<section class="panel" aria-labelledby="characteristics-heading">
+<!-- Without scripts it has nothing to show, and is not shown (layout, `needs-script`). -->
+<section class="panel needs-script" aria-labelledby="characteristics-heading">
   <div class="head">
     <h2 id="characteristics-heading">{t.PANEL_HEADING}</h2>
     {#if !failed && file !== null && groups !== null && name !== null}

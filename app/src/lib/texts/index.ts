@@ -242,6 +242,8 @@ export interface Texts {
   readonly remainingCount: (remaining: string, all: string) => string;
   readonly NOTHING_REMAINS: string;
   readonly BACK_TO_REAL: string;
+  /** What a vote's page says in a browser that runs no scripts, in place of the limits. */
+  readonly NEEDS_SCRIPT: string;
   /** The button that closes the list of characteristics without a choice. */
   readonly CLOSE_LIST: string;
 
