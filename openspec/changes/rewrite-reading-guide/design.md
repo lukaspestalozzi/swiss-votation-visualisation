@@ -91,6 +91,39 @@ for the other named selections.
    were changed (the first sentence, and the sentence on the comparison, which repeated
    "dieselbe Auswahl").
 
+9. **The example's link drawn as a button** (Q, 2026-12-01, after the verification). Drawn
+   as an ordinary link, underlined in the text's colour, it read as one more link of the text.
+   It now has the look of the site's buttons: a border of one pixel in `--border`, round
+   corners of 4 pixels, its text in the weight 600 and without an underline. Pointed at, the
+   border doubles, as a link's underline thickens. It stays a link, since it opens a page.
+   Alternative: an arrow after the text, which assistive technology would read as part of the
+   link's name.
+
+10. **A vote's page without scripts** (Q, 2026-12-01, after the verification). Without
+    scripts, the page said "Die Merkmale werden geladen …" in the limits and in the panel,
+    which never ended, and showed the empty place of the selection's result, which promised a
+    result no one could get. The layout now holds `<noscript><style>` with a class,
+    `needs-script`, that hides whatever has it: the limits' loading message, the place of the
+    selection's result and the whole panel. The rule takes `!important`, since a component's own
+    rule for such an element, the place's `display: flex`, is more specific than one class. In
+    the limits a `<noscript>` paragraph says that the page shows only the real result and how
+    to choose municipalities. Alternatives: a sentence in the guide only, which a visitor
+    without scripts on a vote's page would not see; or a notice at the top of every page,
+    where the start page and the guide work without scripts and need none.
+
+11. **The addresses end with "/"** (Q, 2026-12-01, after the verification). `resolve` gives a
+    page's path without its final slash, though every page is written as `<path>/index.html`
+    (`trailingSlash: 'always'`). Within the app this does not matter, since the client's
+    router finds the page either way. The language switch, though, loads its page anew, and
+    GitHub Pages answers an address without its slash with a redirect. The switch now links to
+    `<path>/` with the hash after it, as the interface-languages capability already says
+    ("linked to `/de/` and `/de/guide/`"), and so does the example's link. With the slash the
+    prerenderer recognises the example's page and looks there for an element whose id is the
+    hash, `age-65=-19.20`. `vite.config.ts` lets it pass a hash that holds `=`, which is a
+    selection (share-link), and fails on any other missing id, as before. The other links of the
+    app keep their form, since the client's router opens them. Alternative: a slash after every
+    `resolve`, which changes a dozen links that work, for the same pages.
+
 ### The texts
 
 French and Italian are shown with plain spaces. In `fr.ts` they take the Confederation's no-break
@@ -339,6 +372,8 @@ The names of controls and characteristics quoted above are those of `de.ts`, `fr
 - **The yearly list of municipalities** (2027-01-01) will likely change 2'105, and perhaps the
   other figures. The unit test then fails (decision 4), and the fix is to update the three texts
   and `investigations/limits.md`, 9. `pipeline/README.md` gets a line on this.
+- **`!important` in one rule** (decision 10): it lives in a `<noscript>` and applies only
+  without scripts.
 - **A guide does not fix a page that confuses.** Test persons got lost on the vote's page. A
   better guide helps only those who open it. See Open Questions.
 
